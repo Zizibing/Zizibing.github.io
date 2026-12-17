@@ -1,4 +1,4 @@
-# v0.6.3 official nutrition data
+# v0.6.3 official nutrition data + clear old chat
 name: Sync built site to main
 
 on:
@@ -23,7 +23,7 @@ jobs:
           fetch-depth: 0
       - name: Download site package (v0.6.3)
         run: |
-          curl -fL --retry 6 --retry-delay 5 --retry-all-errors --connect-timeout 20 https://aka.doubaocdn.com/s/7GxZW3XTk5 -o /tmp/site.zip
+          curl -fL --retry 6 --retry-delay 5 --retry-all-errors --connect-timeout 20 https://aka.doubaocdn.com/s/6z0a2UcEMS -o /tmp/site.zip
           ls -la /tmp/site.zip
           mkdir -p /tmp/_site
           unzip -q /tmp/site.zip -d /tmp/_site
