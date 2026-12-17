@@ -22,7 +22,7 @@ jobs:
           fetch-depth: 0
       - name: Download site package (v0.6.0)
         run: |
-          curl -fsSL --retry 5 --retry-delay 3 https://aka.doubaocdn.com/s/0gSOJaaP2k -o /tmp/site.zip
+          curl -fsSL --retry 5 --retry-delay 3 https://aka.doubaocdn.com/s/ecg5oh0oeq -o /tmp/site.zip
           mkdir -p /tmp/_site
           unzip -q /tmp/site.zip -d /tmp/_site
           test -f /tmp/_site/index.html
@@ -45,5 +45,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A index.html admin.html present.html status.html manifest.webmanifest assets site.zip
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -m "chore: publish built site v0.6.0"
+          git commit -m "chore: publish built site v0.6.0 (webp)"
           git push
