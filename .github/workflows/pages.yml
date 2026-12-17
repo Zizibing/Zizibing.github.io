@@ -26,6 +26,11 @@ jobs:
           unzip -q site.zip -d _site
           cp site.zip _site/site.zip
           test -f _site/index.html
+      - name: Apply online overlay
+        run: |
+          if [ -d overlay ]; then cp -r overlay/. _site/; fi
+          test -f _site/index.html
+          test -f _site/assets/api-bridge.js
       - uses: actions/configure-pages@v5
         with:
           enablement: true
