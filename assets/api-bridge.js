@@ -1,4 +1,4 @@
-/* 食养记 v0.6.0 · 前端直连扣子智能体桥接层（网页版与手机 App 共用）
+/* 食养记 v0.6.2 · 前端直连扣子智能体桥接层（网页版与手机 App 共用）
  * 让静态站 / Capacitor App 不依赖本机 server 也能使用真实智能体。
  * 令牌仅用于本项目演示，可在扣子后台随时吊销。
  */
@@ -6,7 +6,7 @@
   'use strict'
   var COZE_API = 'https://api.coze.cn'
   var BOT_ID = '7700435517556441128'
-  var TOKEN = 'pat_0KmLGRheS9NzpAXRJUIcGn56PH5RJ5gFqB1dJN3M4kd5XQC313hFNuFQMR35zvzF'
+  var TOKEN = 'pat_mrMzUNnWHprvqCytkINpCmCOjS23Kg3CMEXR8YUSsVjOcnTTNW0etiFFjsOvCoFB'
   var ASSISTANT = '苗苗管家'
   var origFetch = window.fetch.bind(window)
 
