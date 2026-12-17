@@ -1,4 +1,4 @@
-name: Deploy site
+name: Sync built site to main
 
 on:
   push:
@@ -6,56 +6,46 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  build:
+  sync:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Force Pages source to GitHub Actions
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          code=$(curl -sS -o /tmp/pages.json -w "%{http_code}" -X PUT \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            https://api.github.com/repos/${{ github.repository }}/pages \
-            -d '{"build_type":"workflow"}')
-          echo "pages api status: $code"
-          cat /tmp/pages.json || true
+        with:
+          fetch-depth: 0
       - name: Download site package
         run: |
-          curl -fsSL --retry 5 --retry-delay 3 https://aka.doubaocdn.com/s/Qxw3caZrLm -o site.zip
-          mkdir -p _site
-          unzip -q site.zip -d _site
-          cp site.zip _site/site.zip
-          test -f _site/index.html
-      - name: Apply online overlay
+          curl -fsSL --retry 5 --retry-delay 3 https://aka.doubaocdn.com/s/Qxw3caZrLm -o /tmp/site.zip
+          mkdir -p /tmp/_site
+          unzip -q /tmp/site.zip -d /tmp/_site
+          cp /tmp/site.zip /tmp/_site/site.zip
+          if [ -d overlay ]; then cp -r overlay/. /tmp/_site/; fi
+          test -f /tmp/_site/index.html
+          test -f /tmp/_site/assets/api-bridge.js
+          ls -la /tmp/_site
+      - name: Copy built site to repo root
         run: |
-          if [ -d overlay ]; then cp -r overlay/. _site/; fi
-          test -f _site/index.html
-          test -f _site/assets/api-bridge.js
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          rm -rf assets
+          cp -r /tmp/_site/assets ./assets
+          cp /tmp/_site/index.html ./index.html
+          cp /tmp/_site/admin.html ./admin.html
+          cp /tmp/_site/present.html ./present.html
+          cp /tmp/_site/status.html ./status.html
+          cp /tmp/_site/manifest.webmanifest ./manifest.webmanifest
+          cp /tmp/_site/site.zip ./site.zip
+          ls -la
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html admin.html present.html status.html manifest.webmanifest assets site.zip
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "chore: publish built site to main root"
+          git push
