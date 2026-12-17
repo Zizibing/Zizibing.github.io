@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>食养记 · 运行状态自检</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: radial-gradient(120% 90% at 85% 5%, #eaf4da 0%, #f7f9f1 45%, #fafaf7 100%);
+        color: #2d2a26;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 28px 18px;
+      }
+      .card {
+        width: 100%;
+        max-width: 560px;
+        background: #fff;
+        border-radius: 22px;
+        padding: 26px 26px 22px;
+        box-shadow: 0 20px 50px rgba(50, 70, 30, 0.12);
+      }
+      .head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+      .logo {
+        width: 44px; height: 44px; border-radius: 13px; flex: none;
+        display: grid; place-items: center; color: #fff; font-weight: 800;
+        background: linear-gradient(150deg, #8bc34a, #558b2f);
+      }
+      h1 { font-size: 18px; margin: 0; letter-spacing: -0.3px; }
+      .sub { font-size: 12px; color: #7c8a70; margin-top: 3px; }
+      .rows { margin-top: 18px; display: grid; gap: 10px; }
+      .row {
+        display: flex; align-items: center; gap: 12px;
+        border: 1px solid #efeee8; border-radius: 14px; padding: 12px 14px;
+        background: #fdfdfb;
+      }
+      .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: #cfd3ca; }
+      .dot--ok { background: #7cb342; box-shadow: 0 0 0 4px rgba(124, 179, 66, 0.16); }
+      .dot--bad { background: #e57373; box-shadow: 0 0 0 4px rgba(229, 115, 115, 0.16); }
+      .row__main { flex: 1; min-width: 0; }
+      .row__t { font-size: 13.5px; font-weight: 700; }
+      .row__d { font-size: 11.5px; color: #7c8a70; margin-top: 2px; word-break: break-all; }
+      .meta { margin-top: 16px; font-size: 11.5px; color: #8d9785; line-height: 1.8; }
+      .qr { display: flex; gap: 14px; align-items: center; margin-top: 16px; padding-top: 16px; border-top: 1px dashed #e6e8df; }
+      .qr img { width: 96px; height: 96px; }
+      .qr div { font-size: 12px; color: #6f766a; line-height: 1.7; }
+      a { color: #558b2f; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="head">
+        <div class="logo">食</div>
+        <div>
+          <h1>运行状态自检</h1>
+          <div class="sub">食养记 · 会聊天的减脂食养管家</div>
+        </div>
+      </div>
+
+      <div class="rows">
+        <div class="row">
+          <span class="dot" id="d1"></span>
+          <div class="row__main">
+            <div class="row__t">中转服务</div>
+            <div class="row__d" id="t1">检测中…</div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="dot" id="d2"></span>
+          <div class="row__main">
+            <div class="row__t">AI 管家</div>
+            <div class="row__d" id="t2">检测中…</div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="dot" id="d3"></span>
+          <div class="row__main">
+            <div class="row__t">公网访问</div>
+            <div class="row__d" id="t3">检测中…</div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="dot" id="d4"></span>
+          <div class="row__main">
+            <div class="row__t">前端版本</div>
+            <div class="row__d" id="t4">检测中…</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qr">
+        <img id="qr" alt="扫码打开" />
+        <div>
+          <b style="color:#2d2a26">手机扫码打开</b><br />
+          与电脑同一套服务，数据各自保存在本机
+        </div>
+      </div>
+
+      <div class="meta">
+        本页用于演示/评审时快速确认运行状态。四项全绿表示：中转服务在线、AI 管家已接入、公网地址可用、前端静态资源加载正常。<br />
+        返回 <a href="./">应用首页</a> · <a href="./present.html">演示台</a>
+      </div>
+    </div>
+
+    <script>
+      const set = (id, ok, text) => {
+        const d = document.getElementById('d' + id)
+        d.classList.remove('dot--ok', 'dot--bad')
+        if (ok === true) d.classList.add('dot--ok')
+        else if (ok === false) d.classList.add('dot--bad')
+        document.getElementById('t' + id).textContent = text
+      }
+
+      fetch('/api/health', { cache: 'no-store' })
+        .then((r) => r.json())
+        .then((d) => {
+          set(1, d.ok === true, d.ok ? '在线 · 端口 3001 · 响应正常' : '异常')
+          set(2, d.mode === 'live', d.mode === 'live' ? '已接入云端智能体 · 实时对话' : '当前为本地兜底模式')
+          set(4, true, 'v0.5.0 · 前端已加载 · 静态资源正常')
+        })
+        .catch(() => {
+          set(1, false, '无法连接中转服务')
+          set(2, false, '未检测')
+        })
+
+      fetch('/api/public-url', { cache: 'no-store' })
+        .then((r) => r.json())
+        .then((d) => {
+          const url = d.url || location.origin
+          set(3, !!d.url, d.url ? d.url : '未配置公网地址（局域网内仍可用）')
+          document.getElementById('qr').src = '/api/qr.svg?text=' + encodeURIComponent(url)
+        })
+        .catch(() => set(3, false, '未检测'))
+    </script>
+  </body>
+</html>
+

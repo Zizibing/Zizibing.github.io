@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>食养记 · 演示台</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+        color: #2d2a26;
+        background: radial-gradient(120% 90% at 88% 8%, #eaf4da 0%, #f7f9f1 42%, #fafaf7 100%);
+        overflow: hidden;
+      }
+      .stage {
+        height: 100%;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 40px;
+        align-items: center;
+        padding: 56px clamp(40px, 6vw, 96px);
+        max-width: 1440px;
+        margin: 0 auto;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        letter-spacing: 0.12em;
+        color: #6f7d63;
+        border: 1px solid rgba(124, 179, 66, 0.35);
+        background: rgba(255, 255, 255, 0.7);
+        padding: 7px 14px;
+        border-radius: 999px;
+      }
+      .tag i {
+        width: 6px; height: 6px; border-radius: 50%;
+        background: #7cb342; box-shadow: 0 0 0 4px rgba(124, 179, 66, 0.16);
+      }
+      .brand { display: flex; align-items: center; gap: 12px; margin: 26px 0 18px; }
+      .brand img { width: 56px; height: 56px; object-fit: contain; }
+      .brand b { font-size: 25px; letter-spacing: -0.5px; }
+      h1 {
+        font-size: clamp(38px, 4.6vw, 62px);
+        line-height: 1.12;
+        letter-spacing: -2px;
+        margin: 0 0 18px;
+        font-weight: 800;
+      }
+      h1 em { font-style: normal; color: #558b2f; }
+      .lead { font-size: 17px; line-height: 1.75; color: #5f6659; margin: 0 0 30px; max-width: 30em; }
+      .feats { display: grid; gap: 12px; margin-bottom: 34px; }
+      .feat {
+        display: flex; gap: 13px; align-items: flex-start;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(45, 42, 38, 0.06);
+        border-radius: 16px;
+        padding: 14px 16px;
+        box-shadow: 0 6px 20px rgba(60, 80, 40, 0.05);
+      }
+      .feat u {
+        width: 34px; height: 34px; border-radius: 11px; flex: none;
+        display: grid; place-items: center;
+        background: #f0f7e4; color: #558b2f; text-decoration: none;
+        font-weight: 800; font-size: 15px;
+      }
+      .feat strong { display: block; font-size: 15px; margin-bottom: 3px; }
+      .feat span { font-size: 13px; color: #6f766a; line-height: 1.6; }
+      .actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+      .cta {
+        display: inline-flex; align-items: center; gap: 9px;
+        background: linear-gradient(135deg, #8bc34a, #558b2f);
+        color: #fff; text-decoration: none;
+        font-size: 15.5px; font-weight: 700;
+        padding: 15px 26px; border-radius: 15px;
+        box-shadow: 0 14px 30px rgba(85, 139, 47, 0.28);
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+      }
+      .cta:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(85, 139, 47, 0.34); }
+      .ghost { font-size: 13px; color: #7b8375; }
+      .right { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+      .phoneshot {
+        width: clamp(230px, 25vw, 300px);
+        border-radius: 30px;
+        box-shadow: 0 34px 70px rgba(50, 70, 30, 0.22), 0 4px 12px rgba(50, 70, 30, 0.08);
+        display: block;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+      }
+      .qrbox {
+        display: flex; align-items: center; gap: 13px;
+        background: #fff; border-radius: 16px; padding: 11px 16px 11px 11px;
+        box-shadow: 0 10px 26px rgba(50, 70, 30, 0.1);
+      }
+      .qrbox img { width: 74px; height: 74px; display: block; }
+      .qrbox div { font-size: 12.5px; color: #6f766a; line-height: 1.6; }
+      .qrbox b { display: block; color: #2d2a26; font-size: 13.5px; margin-bottom: 3px; }
+      @media (max-width: 600px) {
+        body { overflow: auto; }
+        .stage { grid-template-columns: 1fr; gap: 30px; padding: 32px 22px 46px; height: auto; }
+        .right { order: -1; }
+        .phoneshot { width: min(64vw, 260px); }
+        h1 { letter-spacing: -1px; }
+      }
+      @media (max-height: 780px) and (min-width: 601px) {
+        .stage { padding-top: 30px; padding-bottom: 30px; gap: 26px; }
+        h1 { font-size: clamp(32px, 3.6vw, 46px); margin-bottom: 12px; }
+        .lead { font-size: 15px; margin-bottom: 20px; }
+        .feats { gap: 9px; margin-bottom: 22px; }
+        .feat { padding: 11px 14px; }
+        .brand { margin: 16px 0 12px; }
+        .brand img { width: 44px; height: 44px; }
+        .phoneshot { width: clamp(200px, 21vw, 250px); }
+        .qrbox img { width: 62px; height: 62px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <section>
+        <div class="tag"><i></i>AI 创作大赛 · 参赛演示</div>
+        <div class="brand"><img src="./assets/mascot-hero.webp" alt="" /><b>食养记</b></div>
+        <h1>会聊天的<br /><em>减脂食养管家</em></h1>
+        <p class="lead">
+          不用查热量表，不用算配比。记一餐、问一句、看一眼，<br />
+          今天该吃什么、还差多少，它替你想清楚。
+        </p>
+        <div class="feats">
+          <div class="feat">
+            <u>3s</u>
+            <div><strong>今晚吃什么，3 秒定下来</strong><span>按今天剩下的热量和蛋白缺口，给一个现在就能吃的答案，一键记账。</span></div>
+          </div>
+          <div class="feat">
+            <u>AI</u>
+            <div><strong>拍照、说话都能记</strong><span>一盘菜拍下来估热量，或者直接说「米饭一碗」，确认后才入账。</span></div>
+          </div>
+          <div class="feat">
+            <u>7d</u>
+            <div><strong>每周食养报告 + 分享卡</strong><span>七天数据自动复盘，给两三条能执行的建议，还能生成一张带扫码的食养卡。</span></div>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="cta" href="./">进入体验 <span style="opacity:.8">→</span></a>
+          <span class="ghost">建议全屏演示 · <a href="./status.html" style="color:#558b2f">运行状态自检</a></span>
+        </div>
+      </section>
+      <section class="right">
+        <img class="phoneshot" src="./assets/preview-home-crop.webp" alt="食养记首页" />
+        <div class="qrbox">
+          <img id="qr" alt="扫码打开" />
+          <div><b>扫码在手机上打开</b>同一地址，手机也能用<br />可「添加到主屏幕」当 App</div>
+        </div>
+      </section>
+    </div>
+    <script>
+      fetch('/api/public-url')
+        .then((r) => r.json())
+        .then((d) => {
+          const url = d.url || location.origin
+          document.getElementById('qr').src = '/api/qr.svg?text=' + encodeURIComponent(url)
+        })
+        .catch(() => {})
+    </script>
+  </body>
+</html>

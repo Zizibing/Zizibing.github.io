@@ -1,0 +1,17 @@
+{
+  "name": "食养记 · 会聊天的减脂食养管家",
+  "short_name": "食养记",
+  "description": "用中式食养 + AI 管家，把每一餐记清楚。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAFAF7",
+  "theme_color": "#FAFAF7",
+  "icons": [
+    { "src": "./assets/icon-192.webp", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.webp", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.webp", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

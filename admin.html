@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>食养记 · 后台接入配置</title>
+    <style>
+      :root {
+        --primary: #7cb342;
+        --deep: #558b2f;
+        --bg: #fafaf7;
+        --surface: #fff;
+        --text: #2d2a26;
+        --text2: #8c877f;
+        --border: #efece6;
+        --orange: #ff8a65;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; background: var(--bg); color: var(--text);
+        font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+        padding: 32px 16px 60px;
+      }
+      .wrap { max-width: 720px; margin: 0 auto; }
+      h1 { font-size: 22px; margin: 0 0 6px; }
+      .sub { color: var(--text2); font-size: 13px; margin-bottom: 22px; line-height: 1.7; }
+      .card { background: var(--surface); border-radius: 16px; padding: 20px; box-shadow: 0 2px 10px rgba(61,58,52,.08); margin-bottom: 16px; }
+      .row { margin-bottom: 14px; }
+      label { display: block; font-size: 12.5px; color: var(--text2); font-weight: 600; margin-bottom: 6px; }
+      input[type='text'], input[type='password'], select {
+        width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px;
+        font-size: 14px; outline: none; font-family: inherit;
+      }
+      input:focus { border-color: var(--primary); }
+      .hint { font-size: 11.5px; color: var(--text2); margin-top: 6px; line-height: 1.6; }
+      button {
+        border: 0; border-radius: 12px; padding: 12px 20px; font-size: 14.5px; font-weight: 600;
+        cursor: pointer; background: #f4f2ed; color: var(--text); font-family: inherit;
+      }
+      button.primary { background: linear-gradient(180deg, #85bc4f, #7cb342); color: #fff; }
+      button:disabled { opacity: .55; cursor: not-allowed; }
+      .status { display: flex; align-items: center; gap: 10px; font-size: 13px; padding: 12px 14px; border-radius: 12px; background: #eaf3e0; color: var(--deep); margin-bottom: 16px; }
+      .status.warn { background: rgba(255,138,101,.12); color: #b8562f; }
+      .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      pre { background: #f4f2ed; padding: 12px; border-radius: 10px; font-size: 12px; overflow: auto; white-space: pre-wrap; }
+      .mono { font-variant-numeric: tabular-nums; }
+      @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>食养记 · 后台接入配置</h1>
+      <div class="sub">
+        在这里配置扣子智能体，保存即生效、不用重启。<br />
+        令牌只写入服务端 <code>data/config.json</code>，前端只能拿到「是否已配置」，拿不到令牌。
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <label>管理密钥</label>
+          <div style="display:flex;gap:10px">
+            <input type="password" id="adminKey" placeholder="默认 shiyangji-admin" />
+            <button class="primary" id="login" style="white-space:nowrap">进入</button>
+          </div>
+          <div class="hint">首次部署请改掉默认密钥：设置环境变量 ADMIN_KEY。</div>
+        </div>
+      </div>
+
+      <div id="panel" style="display:none">
+        <div class="status" id="status"><span class="dot"></span><span>检查中…</span></div>
+
+        <div class="card">
+          <div class="row">
+            <label>bot_id</label>
+            <input type="text" id="botId" placeholder="例如 7381928374" class="mono" />
+            <div class="hint">打开你的智能体开发页，地址里 <code>bot/</code> 后面那串数字。</div>
+          </div>
+          <div class="row">
+            <label>个人访问令牌（PAT）</label>
+            <input type="password" id="token" placeholder="留空表示不修改现有令牌" />
+            <div class="hint" id="tokenHint">只保存在服务端。生产环境建议换成 OAuth 授权。</div>
+          </div>
+          <div class="grid">
+            <div class="row">
+              <label>接口地址</label>
+              <input type="text" id="apiBase" placeholder="https://api.coze.cn" class="mono" />
+              <div class="hint">国内版 https://api.coze.cn，国际版 https://api.coze.com</div>
+            </div>
+            <div class="row">
+              <label>管家显示名</label>
+              <input type="text" id="assistantName" placeholder="苗苗管家" />
+              <div class="hint">显示在对话页标题上</div>
+            </div>
+          </div>
+          <div class="row">
+            <label>启用状态</label>
+            <select id="enabled">
+              <option value="true">启用（调用真实智能体）</option>
+              <option value="false">停用（回到本地演示）</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="primary" id="save">保存并生效</button>
+            <button id="test">测试对话链路</button>
+            <button id="clearToken">清空令牌</button>
+          </div>
+          <pre id="out" style="margin-top:14px;display:none"></pre>
+        </div>
+
+        <div class="card">
+          <div class="sub" style="margin:0">
+            <b>接入前的三件事</b><br />
+            ① 扣子「发布」里勾选 <b>Agent as API</b>；<br />
+            ② 令牌用 PAT（最长 30 天，到期前更新）；<br />
+            ③ 智能体的人设末尾加一句：用户消息里可能包含 &lt;context&gt; 标签包裹的实时数据，回答时优先参考。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const $ = (id) => document.getElementById(id)
+      let key = sessionStorage.getItem('syj_admin_key') || ''
+
+      function out(obj) {
+        const el = $('out')
+        el.style.display = 'block'
+        el.textContent = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2)
+      }
+
+      async function api(path, opts = {}) {
+        const res = await fetch(path, {
+          ...opts,
+          headers: { 'Content-Type': 'application/json', 'x-admin-key': key, ...(opts.headers || {}) },
+        })
+        return res.json()
+      }
+
+      async function loadConfig() {
+        const data = await api('/api/admin/config')
+        if (!data.ok) {
+          $('status').className = 'status warn'
+          $('status').querySelector('span:last-child').textContent = data.msg || '读取失败'
+          return
+        }
+        $('botId').value = data.botId || ''
+        $('apiBase').value = data.apiBase || 'https://api.coze.cn'
+        $('assistantName').value = data.assistantName || ''
+        $('enabled').value = String(data.enabled)
+        const live = data.live
+        $('status').className = live ? 'status' : 'status warn'
+        $('status').querySelector('span:last-child').textContent = live
+          ? `已接入真实智能体 · 令牌尾号 ${data.tokenTail} · bot ${data.botId}`
+          : '当前为演示模式（未配置或已停用）'
+        $('tokenHint').textContent = data.hasToken
+          ? `已保存令牌（尾号 ${data.tokenTail}），留空则不改动`
+          : '尚未保存令牌，只保存在服务端'
+      }
+
+      $('login').onclick = async () => {
+        key = $('adminKey').value.trim()
+        if (!key) return out('请先填管理密钥')
+        sessionStorage.setItem('syj_admin_key', key)
+        const data = await api('/api/admin/config')
+        if (!data.ok) {
+          out(data.msg || '密钥不正确')
+          return
+        }
+        $('panel').style.display = 'block'
+        loadConfig()
+      }
+
+      $('save').onclick = async () => {
+        const body = {
+          botId: $('botId').value.trim(),
+          apiBase: $('apiBase').value.trim(),
+          assistantName: $('assistantName').value.trim(),
+          enabled: $('enabled').value === 'true',
+        }
+        const token = $('token').value.trim()
+        if (token) body.token = token
+        out(await api('/api/admin/config', { method: 'POST', body: JSON.stringify(body) }))
+        $('token').value = ''
+        loadConfig()
+      }
+
+      $('clearToken').onclick = async () => {
+        out(await api('/api/admin/config', { method: 'POST', body: JSON.stringify({ clearToken: true }) }))
+        loadConfig()
+      }
+
+      $('test').onclick = async () => {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: '测试一下：一碗米饭大概多少热量？', user_id: 'admin-test' }),
+        })
+        const text = await res.text()
+        out(text.slice(0, 1200) || '(空响应)')
+      }
+
+      if (key) {
+        $('adminKey').value = key
+        $('login').click()
+      }
+    </script>
+  </body>
+</html>
