@@ -19,10 +19,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Force Pages source to GitHub Actions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          code=$(curl -sS -o /tmp/pages.json -w "%{http_code}" -X PUT \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/${{ github.repository }}/pages \
+            -d '{"build_type":"workflow"}')
+          echo "pages api status: $code"
+          cat /tmp/pages.json || true
       - name: Download site package
         run: |
-          curl -fsSL --retry 5 --retry-delay 3 https://aka.doubaocdn.com/s/Qxw3caZrLm -o site.zip || \
-          curl -fsSL --retry 5 --retry-delay 3 https://d3f0778128ebb6.app.lhr.life/site.zip -o site.zip
+          curl -fsSL --retry 5 --retry-delay 3 https://aka.doubaocdn.com/s/Qxw3caZrLm -o site.zip
           mkdir -p _site
           unzip -q site.zip -d _site
           cp site.zip _site/site.zip
