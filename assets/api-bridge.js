@@ -1,6 +1,6 @@
-/* 食养记在线演示 · 前端直连扣子智能体桥接层
- * 说明：Render 免费服务需绑定支付方式，暂无法开通；此脚本让 GitHub Pages 直连扣子 API，
- * 无需本机开机或内网穿透。令牌仅用于本轮演示，可在扣子后台随时吊销。
+/* 食养记 v0.6.0 · 前端直连扣子智能体桥接层（网页版与手机 App 共用）
+ * 让静态站 / Capacitor App 不依赖本机 server 也能使用真实智能体。
+ * 令牌仅用于本项目演示，可在扣子后台随时吊销。
  */
 (function () {
   'use strict'
@@ -28,13 +28,14 @@
 
   function withContext(ctx, msg) {
     if (!ctx) return msg
-    return ctx + '\n\n【口径要求】回答里的今日预算、已记、剩余，必须逐字使用 <context> 中的数字；不要用基础代谢、日常消耗或体重重新推算，也不要把“日常消耗”当成“今日预算”。\n\n' + msg
+    return ctx + '\n\n' + msg
   }
 
   async function uploadImage(dataUrl) {
-    var blob = await (await origFetch(dataUrl)).blob()
+    var res = await origFetch(dataUrl)
+    var blob = await res.blob()
     var fd = new FormData()
-    fd.append('file', blob, 'photo.jpg')
+    fd.append('file', blob, 'photo.' + ((blob.type || 'image/jpeg').split('/')[1] || 'jpg'))
     var r = await origFetch(COZE_API + '/v1/files/upload', { method: 'POST', headers: { Authorization: 'Bearer ' + TOKEN }, body: fd })
     var j = await r.json().catch(function () { return {} })
     return (j && j.data && j.data.id) || (j && j.id) || ''
@@ -47,7 +48,7 @@
     var images = Array.isArray(body.images) ? body.images.filter(function (s) { return typeof s === 'string' && s.indexOf('data:image/') === 0 }).slice(0, 3) : []
     if (!text && !images.length) return jsonResp({ ok: false, msg: '消息不能为空' })
 
-    var finalMessage = withContext(body.context, text || '（用户只发了图片）')
+    var finalMessage = withContext(body.context, text || '（用户只发了图片，请结合上下文和图片回答）')
     var messages = null
     if (images.length) {
       try {
@@ -57,7 +58,7 @@
           if (fid) parts.push({ type: 'image', file_id: fid })
         }
         if (parts.length > 1) messages = [{ role: 'user', content: JSON.stringify(parts), content_type: 'object_string' }]
-      } catch (e) { /* 图片上传失败则走纯文字 */ }
+      } catch (e) { /* 图片上传失败则退回文字对话 */ }
     }
 
     var url = new URL(COZE_API + '/v3/chat')
@@ -89,9 +90,23 @@
   async function handleEstimate(init) {
     var body = {}
     try { body = JSON.parse(String(init.body || '{}')) } catch (e) { body = {} }
-    var prompt = '你是饮食热量估算助手。请严格按下面的 JSON 结构输出，不要输出任何解释文字、不要用 markdown 代码块：{"items":[{"name":"菜品名","kcal":整数,"kcal_low":整数,"kcal_high":整数,"protein_g":数字,"fat_g":数字,"carb_g":数字,"portion_assumption":"份量假设","confidence":0到1的小数}]}规则：1) kcal_low 与 kcal_high 必须约为 kcal 的 0.8 倍与 1.2 倍；2) 至少 1 项、最多 5 项；3) 份量假设写清「一碗150g」这类具体量；4) 不确定时把 confidence 降到 0.5 以下，不要编造精确值。'
-    var messages = [{ role: 'user', content: prompt + '\n\n用户描述：' + String(body.text || ''), content_type: 'text' }]
+    var imageUrl = typeof body.imageData === 'string' && body.imageData.indexOf('data:image/') === 0 ? body.imageData : ''
+    var text = typeof body.text === 'string' ? body.text.trim() : ''
+    var prompt = '你是饮食热量估算助手。请严格按下面的 JSON 结构输出，不要输出任何解释文字、不要用 markdown 代码块：{"items":[{"name":"菜品名","kcal":整数,"kcal_low":整数,"kcal_high":整数,"protein_g":数字,"fat_g":数字,"carb_g":数字,"portion_assumption":"份量假设","confidence":0到1的小数}]}规则：1) kcal_low 与 kcal_high 必须约为 kcal 的 0.8 倍与 1.2 倍；2) 至少 1 项、最多 5 项；3) 份量假设写清「一碗150g」这类具体量；4) 不确定时把 confidence 降到 0.5 以下，不要编造精确值；5) 必须真的查看图片或描述里的食物，不要套用示例；6) 如果食物含用户忌口成分，在 portion_assumption 里明确指出。'
+    var userText = (body.context ? String(body.context) + '\n\n' : '') + (imageUrl ? '请识别图片里的食物并估算这一餐。' : '用户描述：' + (text || '（未提供描述）'))
+
     try {
+      var messages = null
+      if (imageUrl) {
+        var fid = ''
+        try { fid = await uploadImage(imageUrl) } catch (e) { fid = '' }
+        if (!fid) return jsonResp({ ok: false, msg: '图片上传失败，请检查网络后重试，或改用文字描述这一餐。' })
+        var parts = [{ type: 'text', text: prompt + '\n\n' + userText }, { type: 'image', file_id: fid }]
+        messages = [{ role: 'user', content: JSON.stringify(parts), content_type: 'object_string' }]
+      } else {
+        messages = [{ role: 'user', content: prompt + '\n\n' + userText, content_type: 'text' }]
+      }
+
       var r = await origFetch(COZE_API + '/v3/chat', {
         method: 'POST',
         headers: { Authorization: 'Bearer ' + TOKEN, 'Content-Type': 'application/json' },
@@ -114,16 +129,16 @@
       })
       var txt = finalAnswer || full
       var s = txt.indexOf('{'), e = txt.lastIndexOf('}')
-      if (s < 0 || e <= s) return jsonResp({ ok: false, msg: '智能体没有返回可用的结构化结果' })
+      if (s < 0 || e <= s) return jsonResp({ ok: false, raw: txt.slice(0, 1200), msg: '智能体没有返回可用的结构化估算结果。' })
       var obj = JSON.parse(txt.slice(s, e + 1))
       var items = (obj.items || []).filter(function (i) { return i && i.name && Number(i.kcal) > 0 }).slice(0, 5).map(function (i) {
         var kcal = Math.round(Number(i.kcal))
         return { name: String(i.name), kcal: kcal, kcalLow: Math.round(Number(i.kcal_low) || kcal * 0.8), kcalHigh: Math.round(Number(i.kcal_high) || kcal * 1.2), protein: Number(i.protein_g) || 0, fat: Number(i.fat_g) || 0, carb: Number(i.carb_g) || 0, portion: String(i.portion_assumption || '按常见份量估算'), confidence: Math.max(0.1, Math.min(1, Number(i.confidence) || 0.7)) }
       })
-      if (!items.length) return jsonResp({ ok: false, msg: '智能体没有返回可用的结构化结果' })
+      if (!items.length) return jsonResp({ ok: false, raw: txt.slice(0, 1200), msg: '智能体没有返回可用的估算结果。' })
       return jsonResp({ ok: true, items: items })
     } catch (e) {
-      return jsonResp({ ok: false, msg: String(e && e.message || e) })
+      return jsonResp({ ok: false, msg: '估算请求失败：' + String((e && e.message) || e) })
     }
   }
 
