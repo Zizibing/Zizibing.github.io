@@ -1,4 +1,4 @@
-# v0.6.2 token reconnect
+# v0.6.3 official nutrition data
 name: Sync built site to main
 
 on:
@@ -21,14 +21,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Download site package (v0.6.2)
+      - name: Download site package (v0.6.3)
         run: |
-          curl -fL --retry 6 --retry-delay 5 --retry-all-errors --connect-timeout 20 https://aka.doubaocdn.com/s/GWsAV2XAK6 -o /tmp/site.zip
+          curl -fL --retry 6 --retry-delay 5 --retry-all-errors --connect-timeout 20 https://aka.doubaocdn.com/s/7GxZW3XTk5 -o /tmp/site.zip
           ls -la /tmp/site.zip
           mkdir -p /tmp/_site
           unzip -q /tmp/site.zip -d /tmp/_site
           test -f /tmp/_site/index.html
           test -f /tmp/_site/assets/api-bridge.js
+          test -f /tmp/_site/assets/food-nutrition.json
           ls -la /tmp/_site /tmp/_site/assets
       - name: Copy built site to repo root
         run: |
@@ -47,5 +48,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A index.html admin.html present.html status.html manifest.webmanifest assets site.zip
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -m "chore: publish built site v0.6.2"
+          git commit -m "chore: publish built site v0.6.3"
           git push
