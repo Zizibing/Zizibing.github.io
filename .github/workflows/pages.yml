@@ -1,3 +1,4 @@
+# retry 2
 name: Sync built site to main
 
 on:
@@ -22,7 +23,8 @@ jobs:
           fetch-depth: 0
       - name: Download site package (v0.6.0 final)
         run: |
-          curl -fsSL --retry 5 --retry-delay 3 https://aka.doubaocdn.com/s/efAAWDRIPg -o /tmp/site.zip
+          curl -fL --retry 6 --retry-delay 5 --retry-all-errors --connect-timeout 20 https://aka.doubaocdn.com/s/efAAWDRIPg -o /tmp/site.zip
+          ls -la /tmp/site.zip
           mkdir -p /tmp/_site
           unzip -q /tmp/site.zip -d /tmp/_site
           test -f /tmp/_site/index.html
