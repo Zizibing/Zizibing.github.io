@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="zjGreen" cx="34%" cy="26%" r="82%">
+      <stop offset="0" stop-color="#eff7a6"/>
+      <stop offset=".45" stop-color="#c2df68"/>
+      <stop offset="1" stop-color="#6c9f36"/>
+    </radialGradient>
+    <radialGradient id="zjGreen2" cx="35%" cy="24%" r="82%">
+      <stop offset="0" stop-color="#e2ef92"/>
+      <stop offset=".55" stop-color="#a9cc56"/>
+      <stop offset="1" stop-color="#5f9130"/>
+    </radialGradient>
+    <radialGradient id="zjBlush" cx="72%" cy="68%" r="56%">
+      <stop offset="0" stop-color="#a93d2b" stop-opacity=".88"/>
+      <stop offset=".5" stop-color="#b24a32" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#b24a32" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 后侧果实 -->
+  <g transform="rotate(-19 22 39)">
+    <ellipse cx="22" cy="39" rx="12" ry="16.5" fill="url(#zjGreen2)"/>
+    <ellipse cx="26" cy="43" rx="11.5" ry="13.5" fill="url(#zjBlush)" opacity=".48"/>
+    <ellipse cx="17.5" cy="31" rx="3.3" ry="5.2" fill="#ffffff" opacity=".36"/>
+    <path d="M22 23c-.2-3 .5-4.8 1.8-6" stroke="#6b4b2a" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- 主果实：冬枣青黄带红晕 -->
+  <g transform="rotate(15 40 35)">
+    <ellipse cx="40" cy="35" rx="14" ry="19" fill="url(#zjGreen)"/>
+    <ellipse cx="40" cy="35" rx="14" ry="19" fill="url(#zjBlush)"/>
+    <path d="M31 25c3-5 9-7 14-5" stroke="#ffffff" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <circle cx="47" cy="43" r="2.1" fill="#7e241b" opacity=".28"/>
+    <circle cx="44" cy="48" r="1.4" fill="#7e241b" opacity=".22"/>
+    <path d="M40 17c0-3.6 1-5.8 3-7.8" stroke="#6b4b2a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <path d="M43 12.5c4-4.8 8.8-5 12-4-1 5-4.2 8.8-10 8.8-1.3-.7-2-2.2-2-4.8z" fill="#5f9d3a"/>
+    <path d="M44.2 12.4c3-2.4 5.8-3.1 8.6-3.2" stroke="#d3e8a8" stroke-width="1" stroke-linecap="round" fill="none" opacity=".85"/>
+  </g>
+</svg>
