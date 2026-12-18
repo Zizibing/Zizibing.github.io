@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><radialGradient id="jg" cx="35%" cy="26%" r="82%"><stop offset="0" stop-color="#b6d36f"/><stop offset=".6" stop-color="#7ea542"/><stop offset="1" stop-color="#577b2c"/></radialGradient><radialGradient id="jp" cx="35%" cy="26%" r="82%"><stop offset="0" stop-color="#ffe16a"/><stop offset=".55" stop-color="#f3b52c"/><stop offset="1" stop-color="#c98214"/></radialGradient></defs>
+  <g>
+    <ellipse cx="31" cy="35" rx="18.5" ry="17.5" fill="url(#jg)"/>
+    <g fill="#a8c765" opacity=".75">
+      <circle cx="17" cy="27" r="2.2"/><circle cx="21" cy="21" r="2"/><circle cx="29" cy="18.5" r="2"/><circle cx="38" cy="19.5" r="2.1"/><circle cx="45" cy="24" r="2"/><circle cx="48" cy="31" r="1.9"/>
+    </g>
+    <path d="M31 16c0-3 1.6-5.4 4-7" stroke="#6c4a29" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <g fill="url(#jp)">
+      <path d="M20 31c0-4 3.5-7 7.5-6.5 3 .4 5 2.8 5 5.8 0 4.2-3.8 8.2-8 7.8-3-.3-4.5-3-4.5-7.1z"/>
+      <path d="M33 26c4-1.5 8 1.2 8 5.4 0 4.2-3.5 7.6-7.4 7.2-3.4-.4-4.8-3-4.8-6.3 0-2.8 1.6-5.3 4.2-6.3z"/>
+      <path d="M25.5 42c3.5-1.4 7.5.8 7.8 4.6.3 3.4-2.6 5.8-6.1 5.3-3.1-.4-4.4-2.8-4.2-5.3.2-2 1-3.8 2.5-4.6z"/>
+    </g>
+    <g fill="#fff3b0" opacity=".7">
+      <ellipse cx="23" cy="29" rx="2.3" ry="1.4" transform="rotate(-24 23 29)"/>
+      <ellipse cx="36" cy="25.8" rx="2.2" ry="1.3" transform="rotate(-20 36 25.8)"/>
+      <ellipse cx="27" cy="42.7" rx="2" ry="1.2" transform="rotate(-18 27 42.7)"/>
+    </g>
+  </g>
+</svg>

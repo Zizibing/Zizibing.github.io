@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><radialGradient id="pm" cx="35%" cy="26%" r="82%"><stop offset="0" stop-color="#eef2a8"/><stop offset=".5" stop-color="#d4dd72"/><stop offset="1" stop-color="#a4b64a"/></radialGradient></defs>
+  <g>
+    <path d="M32 17c0-4 2-7 5.5-9" stroke="#67813a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    <path d="M34 14c5-4.5 10-5 13.8-3.9-1.3 5.3-5 8.8-10.8 8.7-1.7-.8-2.7-2.4-3-4.8z" fill="#5f9d3a"/>
+    <path d="M31 16c-5.5 2-10 8-11.5 16.5-2 11 4.5 20 12.5 20s14.5-9 12.5-20C43 24 38.5 18 33 16c-.7-.2-1.3-.2-2 0z" fill="url(#pm)"/>
+    <g fill="#98a940" opacity=".55">
+      <circle cx="24" cy="30" r=".9"/><circle cx="29" cy="25.5" r=".9"/><circle cx="36" cy="27" r=".9"/><circle cx="41" cy="33" r=".9"/><circle cx="25.5" cy="39" r=".9"/><circle cx="33" cy="40" r=".9"/><circle cx="39" cy="45" r=".9"/><circle cx="30" cy="48" r=".9"/>
+    </g>
+    <path d="M22.5 33c1.8-6.8 6-11.5 10-13.5" stroke="#fbffd6" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/>
+    <path d="M23 46c2.4 3.8 5.7 5.8 9 5.8s6.6-2 9-5.8" stroke="#8da43d" stroke-width="1.4" fill="none" opacity=".35"/>
+  </g>
+</svg>

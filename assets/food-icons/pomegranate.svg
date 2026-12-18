@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><radialGradient id="pg" cx="35%" cy="26%" r="82%"><stop offset="0" stop-color="#f47a64"/><stop offset=".5" stop-color="#d33134"/><stop offset="1" stop-color="#8c161d"/></radialGradient><radialGradient id="ps" cx="35%" cy="26%" r="82%"><stop offset="0" stop-color="#fff2ea"/><stop offset="1" stop-color="#f2b8a8"/></radialGradient></defs>
+  <g transform="rotate(-7 32 35)">
+    <circle cx="31" cy="37" r="17.5" fill="url(#pg)"/>
+    <path d="M24.5 20l1.8-7 4.2 4.2 4.3-5 4.2 5 4.2-4.2 1.8 7z" fill="#9b2224"/>
+    <path d="M34 14c4-5 9-6 12-5-1 5-4.5 8.5-9.5 9" fill="#5f9d3a"/>
+    <path d="M21.5 31c2.5-5.5 8-9 14-9" stroke="#ffc2b5" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".55"/>
+    <circle cx="43.5" cy="43.5" r="10.5" fill="url(#ps)"/>
+    <circle cx="43.5" cy="43.5" r="8.8" fill="#e74d52"/>
+    <g fill="#8f1a20">
+      <circle cx="40" cy="40.5" r="1.8"/><circle cx="44" cy="39.5" r="1.8"/><circle cx="47.3" cy="41.5" r="1.7"/>
+      <circle cx="39.8" cy="44.5" r="1.8"/><circle cx="43.4" cy="44.1" r="1.8"/><circle cx="46.8" cy="45.7" r="1.7"/>
+      <circle cx="42" cy="47.8" r="1.6"/>
+    </g>
+    <g fill="#ff9e92" opacity=".85"><circle cx="39.2" cy="39.7" r=".8"/><circle cx="43.3" cy="38.7" r=".8"/><circle cx="42.6" cy="43.4" r=".8"/></g>
+  </g>
+</svg>
