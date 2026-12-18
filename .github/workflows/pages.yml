@@ -1,4 +1,4 @@
-# v0.7.3 food-matched icons: card/body/chart emojis follow exact food names
+# v0.7.3 food-matched icons + json/card rich block repair
 name: Sync built site to main
 
 on:
@@ -23,7 +23,7 @@ jobs:
           fetch-depth: 0
       - name: Download site package (v0.7.3)
         run: |
-          curl -fL --retry 6 --retry-delay 5 --retry-all-errors --connect-timeout 20 https://aka.doubaocdn.com/s/DS6zy34B4x -o /tmp/site.zip
+          curl -fL --retry 6 --retry-delay 5 --retry-all-errors --connect-timeout 20 https://aka.doubaocdn.com/s/dCveVY8n7J -o /tmp/site.zip
           ls -la /tmp/site.zip
           mkdir -p /tmp/_site
           unzip -q /tmp/site.zip -d /tmp/_site
